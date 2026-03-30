@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI';
+background:linear-gradient(135deg,#1f4e79,#4facfe);
+}
+
+.container{padding:20px;}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#1f4e79;
+color:white;
+}
+
+h2{color:white;}
+
+.float{
+position:fixed;
+bottom:20px;
+right:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>👨‍🎓 Student Dashboard</h2>
+
+<div class="card">
+
+<table>
+<tr>
+<th>Subject</th>
+{% for w in weeks %}
+<th>{{w}}</th>
+{% endfor %}
+</tr>
+
+{% for s in subjects %}
+<tr>
+<td>{{s}}</td>
+{% for w in weeks %}
+<td>{{student.marks[s][w]}}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</div>
+
+<div class="float">
+<a href="/logout"><button>🚪 Logout</button></a>
+</div>
+
+</body>
+</html>

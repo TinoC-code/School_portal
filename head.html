@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Head</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI';
+background:linear-gradient(135deg,#1f4e79,#4facfe);
+color:white;
+}
+
+.container{padding:20px;}
+
+.card{
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.float{
+position:fixed;
+bottom:20px;
+right:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏫 Head Dashboard</h2>
+
+<div class="card">
+<h3>🏆 Rankings</h3>
+<ul>
+{% for r in ranking %}
+<li>{{r[0]}} - {{r[1]}}</li>
+{% endfor %}
+</ul>
+</div>
+
+</div>
+
+<div class="float">
+<a href="/logout"><button>🚪 Logout</button></a>
+</div>
+
+</body>
+</html>

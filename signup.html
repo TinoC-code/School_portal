@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#1f4e79,#4facfe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:white;
+padding:25px;
+width:340px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h2{color:#1f4e79;}
+
+input,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+input:focus{
+border-color:#4facfe;
+box-shadow:0 0 5px rgba(79,172,254,0.5);
+}
+
+.password-box{
+position:relative;
+}
+
+.eye{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:25px;
+background:linear-gradient(135deg,#1f4e79,#4facfe);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.05);}
+
+.link{
+margin-top:10px;
+font-size:14px;
+}
+
+a{
+color:#1f4e79;
+text-decoration:none;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Create Account ✨</h2>
+
+<form method="POST">
+
+<select name="role" id="role" onchange="changeForm()">
+<option value="student">Student</option>
+<option value="parent">Parent</option>
+<option value="teacher">Teacher</option>
+</select>
+
+<div id="fields"></div>
+
+<input name="username" placeholder="Username" required>
+
+<div class="password-box">
+<input type="password" name="password" id="pass" placeholder="Password" required>
+<span class="eye" onclick="toggle()">👁️</span>
+</div>
+
+<button>Create Account</button>
+
+</form>
+
+<div class="link">
+Already have account? <a href="/login">Login</a>
+</div>
+
+</div>
+
+<script>
+function toggle(){
+let p=document.getElementById("pass");
+p.type = p.type==="password" ? "text" : "password";
+}
+
+function changeForm(){
+let role=document.getElementById("role").value;
+let f=document.getElementById("fields");
+
+if(role==="parent"){
+f.innerHTML=`
+<input name="fullname" placeholder="Parent Full Name" required>
+<input name="phone" placeholder="Phone Number" required>
+<input name="child" placeholder="Child Username" required>
+`;
+}
+
+else if(role==="teacher"){
+f.innerHTML=`
+<input name="fullname" placeholder="Teacher Name" required>
+<input name="subject" placeholder="Subject" required>
+`;
+}
+
+else{
+f.innerHTML=`
+<input name="fullname" placeholder="Student Name" required>
+<input name="subjects" placeholder="Subjects (comma separated)" required>
+`;
+}
+}
+
+changeForm();
+</script>
+
+</body>
+</html>

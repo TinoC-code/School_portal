@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI';
+background:linear-gradient(135deg,#1f4e79,#4facfe);
+}
+
+.container{padding:20px;}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#1f4e79;
+color:white;
+}
+
+input{
+width:60px;
+padding:5px;
+}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:10px;
+background:#1f4e79;
+color:white;
+cursor:pointer;
+}
+
+.float{
+position:fixed;
+bottom:20px;
+right:20px;
+display:flex;
+gap:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2 style="color:white;">👨‍🏫 Teacher Dashboard</h2>
+
+<div class="card">
+<form action="/add_week" method="POST">
+<input name="week" placeholder="New Week">
+<button>Add Week</button>
+</form>
+</div>
+
+<div class="card">
+<table>
+
+<tr>
+<th>Student</th>
+{% for s in subjects %}
+{% for w in weeks %}
+<th>{{s}} {{w}}</th>
+{% endfor %}
+{% endfor %}
+</tr>
+
+{% for id,st in students.items() %}
+<tr>
+<td>{{st.name}}</td>
+
+{% for s in subjects %}
+{% for w in weeks %}
+<td>
+<form action="/upload" method="POST">
+<input type="hidden" name="student" value="{{id}}">
+<input type="hidden" name="subject" value="{{s}}">
+<input type="hidden" name="week" value="{{w}}">
+<input name="mark">
+</form>
+</td>
+{% endfor %}
+{% endfor %}
+
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+<div class="card">
+<h3>🏆 Ranking</h3>
+<ul>
+{% for r in ranking %}
+<li>{{r[0]}} - {{r[1]}}</li>
+{% endfor %}
+</ul>
+</div>
+
+</div>
+
+<div class="float">
+<a href="/save"><button>💾 Save</button></a>
+<a href="/logout"><button>🚪 Logout</button></a>
+</div>
+
+</body>
+</html>

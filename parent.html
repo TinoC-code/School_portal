@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Parent Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI';
+background:linear-gradient(135deg,#1f4e79,#4facfe);
+}
+
+.container{padding:20px;}
+
+h2{color:white;}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#1f4e79;
+color:white;
+}
+
+.float{
+position:fixed;
+bottom:20px;
+right:20px;
+}
+
+.float button{
+padding:12px 20px;
+border:none;
+border-radius:50px;
+background:#1f4e79;
+color:white;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>👨‍👩‍👧 Parent Dashboard</h2>
+
+<!-- TABLE -->
+<div class="card">
+<h3>📊 Child Performance</h3>
+
+<table>
+<tr>
+<th>Subject</th>
+{% for w in weeks %}
+<th>{{w}}</th>
+{% endfor %}
+</tr>
+
+{% for s in subjects %}
+<tr>
+<td>{{s}}</td>
+{% for w in weeks %}
+<td>{{student.marks[s][w]}}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<!-- GRAPH -->
+<div class="card">
+<h3>📈 Performance Graph</h3>
+<canvas id="myChart"></canvas>
+</div>
+
+</div>
+
+<div class="float">
+<a href="/logout"><button>🚪 Logout</button></a>
+</div>
+
+<script>
+const weeks = {{ weeks | tojson }};
+const subjects = {{ subjects | tojson }};
+const marks = {{ student.marks | tojson }};
+
+let datasets = [];
+
+subjects.forEach(subject => {
+    let data = [];
+
+    weeks.forEach(week => {
+        let value = marks[subject][week];
+        data.push(value === null ? 0 : value);
+    });
+
+    datasets.push({
+        label: subject,
+        data: data,
+        fill: false,
+        tension: 0.3
+    });
+});
+
+new Chart(document.getElementById("myChart"), {
+    type: "line",
+    data: {
+        labels: weeks,
+        datasets: datasets
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'top' }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
